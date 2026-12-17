@@ -1,0 +1,489 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>The F-Table - Clipper Chips: Contemplation of a Cryptographic Catastrophe</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-33520508.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-52778724.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Clipper Chips: Contemplation of a Cryptographic Catastrophe</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="the-f-table"><a class="header" href="#the-f-table">The F-Table</a></h1>
+<h2 id="f-table-iib7"><a class="header" href="#f-table-iib7">F-table (§II.B.7)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>x0</th><th>x1</th><th>x2</th><th>x3</th><th>x4</th><th>x5</th><th>x6</th><th>x7</th><th>x8</th><th>x9</th><th>xA</th><th>xB</th><th>xC</th><th>xD</th><th>xE</th><th>xF</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>0x</strong></td><td>a3</td><td>d7</td><td>09</td><td>83</td><td>f8</td><td>48</td><td>f6</td><td>f4</td><td>b3</td><td>21</td><td>15</td><td>78</td><td>99</td><td>b1</td><td>af</td><td>f9</td></tr>
+<tr><td><strong>1x</strong></td><td>e7</td><td>2d</td><td>4d</td><td>8a</td><td>ce</td><td>4c</td><td>ca</td><td>2e</td><td>52</td><td>95</td><td>d9</td><td>1e</td><td>4e</td><td>38</td><td>44</td><td>28</td></tr>
+<tr><td><strong>2x</strong></td><td>0a</td><td>df</td><td>02</td><td>a0</td><td>17</td><td>f1</td><td>60</td><td>68</td><td>12</td><td>b7</td><td>7a</td><td>c3</td><td>e9</td><td>fa</td><td>3d</td><td>53</td></tr>
+<tr><td><strong>3x</strong></td><td>96</td><td>84</td><td>6b</td><td>ba</td><td>f2</td><td>63</td><td>9a</td><td>19</td><td>7c</td><td>ae</td><td>e5</td><td>f5</td><td>f7</td><td>16</td><td>6a</td><td>a2</td></tr>
+<tr><td><strong>4x</strong></td><td>39</td><td>b6</td><td>7b</td><td>0f</td><td>c1</td><td>93</td><td>81</td><td>1b</td><td>ee</td><td>b4</td><td>1a</td><td>ea</td><td>d0</td><td>91</td><td>2f</td><td>b8</td></tr>
+<tr><td><strong>5x</strong></td><td>55</td><td>b9</td><td>da</td><td>85</td><td>3f</td><td>41</td><td>bf</td><td>e0</td><td>5a</td><td>58</td><td>80</td><td>5f</td><td>66</td><td>0b</td><td>d8</td><td>90</td></tr>
+<tr><td><strong>6x</strong></td><td>35</td><td>d5</td><td>c0</td><td>a7</td><td>33</td><td>06</td><td>65</td><td>69</td><td>45</td><td>00</td><td>94</td><td>56</td><td>6d</td><td>98</td><td>9b</td><td>76</td></tr>
+<tr><td><strong>7x</strong></td><td>97</td><td>fc</td><td>b2</td><td>c2</td><td>b0</td><td>fe</td><td>db</td><td>20</td><td>e1</td><td>eb</td><td>d6</td><td>e4</td><td>dd</td><td>47</td><td>4a</td><td>1d</td></tr>
+<tr><td><strong>8x</strong></td><td>42</td><td>ed</td><td>9e</td><td>6e</td><td>49</td><td>3c</td><td>cd</td><td>43</td><td>27</td><td>d2</td><td>07</td><td>d4</td><td>de</td><td>c7</td><td>67</td><td>18</td></tr>
+<tr><td><strong>9x</strong></td><td>89</td><td>cb</td><td>30</td><td>1f</td><td>8d</td><td>c6</td><td>8f</td><td>aa</td><td>c8</td><td>74</td><td>dc</td><td>c9</td><td>5d</td><td>5c</td><td>31</td><td>a4</td></tr>
+<tr><td><strong>Ax</strong></td><td>70</td><td>88</td><td>61</td><td>2c</td><td>9f</td><td>0d</td><td>2b</td><td>87</td><td>50</td><td>82</td><td>54</td><td>64</td><td>26</td><td>7d</td><td>03</td><td>40</td></tr>
+<tr><td><strong>Bx</strong></td><td>34</td><td>4b</td><td>1c</td><td>73</td><td>d1</td><td>c4</td><td>fd</td><td>3b</td><td>cc</td><td>fb</td><td>7f</td><td>ab</td><td>e6</td><td>3e</td><td>5b</td><td>a5</td></tr>
+<tr><td><strong>Cx</strong></td><td>ad</td><td>04</td><td>23</td><td>9c</td><td>14</td><td>51</td><td>22</td><td>f0</td><td>29</td><td>79</td><td>71</td><td>7e</td><td>ff</td><td>8c</td><td>0e</td><td>e2</td></tr>
+<tr><td><strong>Dx</strong></td><td>0c</td><td>ef</td><td>bc</td><td>72</td><td>75</td><td>6f</td><td>37</td><td>a1</td><td>ec</td><td>d3</td><td>8e</td><td>62</td><td>8b</td><td>86</td><td>10</td><td>e8</td></tr>
+<tr><td><strong>Ex</strong></td><td>08</td><td>77</td><td>11</td><td>be</td><td>92</td><td>4f</td><td>24</td><td>c5</td><td>32</td><td>36</td><td>9d</td><td>cf</td><td>f3</td><td>a6</td><td>bb</td><td>ac</td></tr>
+<tr><td><strong>Fx</strong></td><td>5e</td><td>6c</td><td>a9</td><td>13</td><td>57</td><td>25</td><td>b5</td><td>e3</td><td>bd</td><td>a8</td><td>3a</td><td>01</td><td>05</td><td>59</td><td>2a</td><td>46</td></tr>
+</tbody>
+</table>
+</div>
+<p>F is a permutation on V<sup>8</sup>: every byte appears exactly once.</p>
+<p>This listing verifies the example from the specification and the permutation property and measures F’s differential uniformity, the largest number of inputs <code>x</code> for which F(<code>x</code>) ⊕ F(<code>x</code> ⊕ Δ) = ∇ for some nonzero Δ.</p>
+<pre class="playground"><code class="language-rust edition2021"><span class="boring">// SKIPJACK, implemented directly from the NSA/NIST specification:
+</span><span class="boring">//   "SKIPJACK and KEA Algorithm Specifications", Version 2.0, 05/29/1998.
+</span><span class="boring">//
+</span><span class="boring">// This file is pulled into the crate root with `include!` (see lib.rs) and
+</span><span class="boring">// into the mdBook's runnable snippets with mdBook's rustdoc_include, so it must
+</span><span class="boring">// stay valid as top-level code in a single-file program: no `use crate::...`,
+</span><span class="boring">// no inner attributes, no `mod tests`.
+</span><span class="boring">//
+</span><span class="boring">// Conventions (spec §II.B.1 and Annex III): a block is four 16-bit words
+</span><span class="boring">// w1‖w2‖w3‖w4, most significant word first; a word is two bytes, high byte
+</span><span class="boring">// first. The 80-bit cryptovariable (key) is 10 bytes cv[0..=9], cv[0] leftmost.
+</span><span class="boring">
+</span><span class="boring">/// An 80-bit SKIPJACK cryptovariable (key): 10 bytes, `cv[0]` is the leftmost.
+</span><span class="boring">pub type Cryptovariable = [u8; 10];
+</span><span class="boring">
+</span><span class="boring">/// A 64-bit SKIPJACK block viewed as four 16-bit words `[w1, w2, w3, w4]`.
+</span><span class="boring">pub type Words = [u16; 4];
+</span><span class="boring">
+</span><span class="boring">/// The SKIPJACK F-table (spec §II.B.7): a fixed permutation on bytes.
+</span><span class="boring">/// The high nibble of the input selects the row, the low nibble the column,
+</span><span class="boring">/// so `F[0x7a] == 0xd6`.
+</span><span class="boring">#[rustfmt::skip]
+</span><span class="boring">pub const F: [u8; 256] = [
+</span><span class="boring">    0xa3, 0xd7, 0x09, 0x83, 0xf8, 0x48, 0xf6, 0xf4, 0xb3, 0x21, 0x15, 0x78, 0x99, 0xb1, 0xaf, 0xf9,
+</span><span class="boring">    0xe7, 0x2d, 0x4d, 0x8a, 0xce, 0x4c, 0xca, 0x2e, 0x52, 0x95, 0xd9, 0x1e, 0x4e, 0x38, 0x44, 0x28,
+</span><span class="boring">    0x0a, 0xdf, 0x02, 0xa0, 0x17, 0xf1, 0x60, 0x68, 0x12, 0xb7, 0x7a, 0xc3, 0xe9, 0xfa, 0x3d, 0x53,
+</span><span class="boring">    0x96, 0x84, 0x6b, 0xba, 0xf2, 0x63, 0x9a, 0x19, 0x7c, 0xae, 0xe5, 0xf5, 0xf7, 0x16, 0x6a, 0xa2,
+</span><span class="boring">    0x39, 0xb6, 0x7b, 0x0f, 0xc1, 0x93, 0x81, 0x1b, 0xee, 0xb4, 0x1a, 0xea, 0xd0, 0x91, 0x2f, 0xb8,
+</span><span class="boring">    0x55, 0xb9, 0xda, 0x85, 0x3f, 0x41, 0xbf, 0xe0, 0x5a, 0x58, 0x80, 0x5f, 0x66, 0x0b, 0xd8, 0x90,
+</span><span class="boring">    0x35, 0xd5, 0xc0, 0xa7, 0x33, 0x06, 0x65, 0x69, 0x45, 0x00, 0x94, 0x56, 0x6d, 0x98, 0x9b, 0x76,
+</span><span class="boring">    0x97, 0xfc, 0xb2, 0xc2, 0xb0, 0xfe, 0xdb, 0x20, 0xe1, 0xeb, 0xd6, 0xe4, 0xdd, 0x47, 0x4a, 0x1d,
+</span><span class="boring">    0x42, 0xed, 0x9e, 0x6e, 0x49, 0x3c, 0xcd, 0x43, 0x27, 0xd2, 0x07, 0xd4, 0xde, 0xc7, 0x67, 0x18,
+</span><span class="boring">    0x89, 0xcb, 0x30, 0x1f, 0x8d, 0xc6, 0x8f, 0xaa, 0xc8, 0x74, 0xdc, 0xc9, 0x5d, 0x5c, 0x31, 0xa4,
+</span><span class="boring">    0x70, 0x88, 0x61, 0x2c, 0x9f, 0x0d, 0x2b, 0x87, 0x50, 0x82, 0x54, 0x64, 0x26, 0x7d, 0x03, 0x40,
+</span><span class="boring">    0x34, 0x4b, 0x1c, 0x73, 0xd1, 0xc4, 0xfd, 0x3b, 0xcc, 0xfb, 0x7f, 0xab, 0xe6, 0x3e, 0x5b, 0xa5,
+</span><span class="boring">    0xad, 0x04, 0x23, 0x9c, 0x14, 0x51, 0x22, 0xf0, 0x29, 0x79, 0x71, 0x7e, 0xff, 0x8c, 0x0e, 0xe2,
+</span><span class="boring">    0x0c, 0xef, 0xbc, 0x72, 0x75, 0x6f, 0x37, 0xa1, 0xec, 0xd3, 0x8e, 0x62, 0x8b, 0x86, 0x10, 0xe8,
+</span><span class="boring">    0x08, 0x77, 0x11, 0xbe, 0x92, 0x4f, 0x24, 0xc5, 0x32, 0x36, 0x9d, 0xcf, 0xf3, 0xa6, 0xbb, 0xac,
+</span><span class="boring">    0x5e, 0x6c, 0xa9, 0x13, 0x57, 0x25, 0xb5, 0xe3, 0xbd, 0xa8, 0x3a, 0x01, 0x05, 0x59, 0x2a, 0x46,
+</span><span class="boring">];
+</span><span class="boring">
+</span><span class="boring">/// The G-permutation G^k on 16-bit words (spec §II.B.5): a four-round Feistel
+</span><span class="boring">/// network on the bytes g1‖g2, where round i uses F and key byte cv[(4k+i-3) mod 10].
+</span><span class="boring">///
+</span><span class="boring">///   g3 = F(g2 ⊕ cv[4k])   ⊕ g1
+</span><span class="boring">///   g4 = F(g3 ⊕ cv[4k+1]) ⊕ g2
+</span><span class="boring">///   g5 = F(g4 ⊕ cv[4k+2]) ⊕ g3
+</span><span class="boring">///   g6 = F(g5 ⊕ cv[4k+3]) ⊕ g4        G^k(g1‖g2) = g5‖g6
+</span><span class="boring">pub fn g(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
+</span><span class="boring">    let [g1, g2] = w.to_be_bytes();
+</span><span class="boring">    let key = |i: usize| cv[(4 * k + i) % 10];
+</span><span class="boring">    let g3 = F[(g2 ^ key(0)) as usize] ^ g1;
+</span><span class="boring">    let g4 = F[(g3 ^ key(1)) as usize] ^ g2;
+</span><span class="boring">    let g5 = F[(g4 ^ key(2)) as usize] ^ g3;
+</span><span class="boring">    let g6 = F[(g5 ^ key(3)) as usize] ^ g4;
+</span><span class="boring">    u16::from_be_bytes([g5, g6])
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// The inverse permutation [G^k]^-1: run the Feistel rounds backwards,
+</span><span class="boring">/// g_{i-2} = F(g_{i-1} ⊕ cv[4k+i-3]) ⊕ g_i.
+</span><span class="boring">pub fn g_inv(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
+</span><span class="boring">    let [g5, g6] = w.to_be_bytes();
+</span><span class="boring">    let key = |i: usize| cv[(4 * k + i) % 10];
+</span><span class="boring">    let g4 = F[(g5 ^ key(3)) as usize] ^ g6;
+</span><span class="boring">    let g3 = F[(g4 ^ key(2)) as usize] ^ g5;
+</span><span class="boring">    let g2 = F[(g3 ^ key(1)) as usize] ^ g4;
+</span><span class="boring">    let g1 = F[(g2 ^ key(0)) as usize] ^ g3;
+</span><span class="boring">    u16::from_be_bytes([g1, g2])
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Rule A (spec §II.B.3), taking the state from step k to step k+1.
+</span><span class="boring">/// `counter` is counter^k, which equals k + 1 during encryption.
+</span><span class="boring">pub fn rule_a(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
+</span><span class="boring">    let [w1, w2, w3, w4] = w;
+</span><span class="boring">    let gw1 = g(k, w1, cv);
+</span><span class="boring">    [gw1 ^ w4 ^ counter, gw1, w2, w3]
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Rule B (spec §II.B.3), taking the state from step k to step k+1.
+</span><span class="boring">pub fn rule_b(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
+</span><span class="boring">    let [w1, w2, w3, w4] = w;
+</span><span class="boring">    [w4, g(k, w1, cv), w1 ^ w2 ^ counter, w3]
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Rule A^-1, taking the state from step k back to step k-1.
+</span><span class="boring">/// `counter` is counter^(k-1), which equals k during decryption.
+</span><span class="boring">pub fn rule_a_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
+</span><span class="boring">    let [w1, w2, w3, w4] = w;
+</span><span class="boring">    [g_inv(k - 1, w2, cv), w3, w4, w1 ^ w2 ^ counter]
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Rule B^-1, taking the state from step k back to step k-1.
+</span><span class="boring">pub fn rule_b_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
+</span><span class="boring">    let [w1, w2, w3, w4] = w;
+</span><span class="boring">    let w1_prev = g_inv(k - 1, w2, cv);
+</span><span class="boring">    [w1_prev, w1_prev ^ w3 ^ counter, w4, w1]
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Which stepping rule SKIPJACK applies at step k (0 ≤ k &lt; 32) during encryption:
+</span><span class="boring">/// 8 steps of A, 8 of B, 8 of A, 8 of B (spec §II.B.4).
+</span><span class="boring">pub fn uses_rule_a(k: usize) -&gt; bool {
+</span><span class="boring">    (k / 8) % 2 == 0
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Encrypt one block given as words, calling `trace(k, state)` for every
+</span><span class="boring">/// intermediate state w^0 … w^32 (the table in spec Annex III.A).
+</span><span class="boring">pub fn encrypt_words_traced(
+</span><span class="boring">    cv: &amp;Cryptovariable,
+</span><span class="boring">    mut w: Words,
+</span><span class="boring">    mut trace: impl FnMut(usize, Words),
+</span><span class="boring">) -&gt; Words {
+</span><span class="boring">    trace(0, w);
+</span><span class="boring">    for k in 0..32 {
+</span><span class="boring">        let counter = (k + 1) as u16; // "Start the counter at 1 … increments by one after each step"
+</span><span class="boring">        w = if uses_rule_a(k) {
+</span><span class="boring">            rule_a(w, k, counter, cv)
+</span><span class="boring">        } else {
+</span><span class="boring">            rule_b(w, k, counter, cv)
+</span><span class="boring">        };
+</span><span class="boring">        trace(k + 1, w);
+</span><span class="boring">    }
+</span><span class="boring">    w
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Decrypt one block given as words: run steps 32 → 0 with the inverse rules,
+</span><span class="boring">/// starting the counter at 32 and decrementing it after every step.
+</span><span class="boring">pub fn decrypt_words(cv: &amp;Cryptovariable, mut w: Words) -&gt; Words {
+</span><span class="boring">    for k in (1..=32).rev() {
+</span><span class="boring">        let counter = k as u16;
+</span><span class="boring">        w = if uses_rule_a(k - 1) {
+</span><span class="boring">            rule_a_inv(w, k, counter, cv)
+</span><span class="boring">        } else {
+</span><span class="boring">            rule_b_inv(w, k, counter, cv)
+</span><span class="boring">        };
+</span><span class="boring">    }
+</span><span class="boring">    w
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// A SKIPJACK codebook (ECB) encryptor/decryptor keyed with an 80-bit cryptovariable.
+</span><span class="boring">#[derive(Clone)]
+</span><span class="boring">pub struct Skipjack {
+</span><span class="boring">    cv: Cryptovariable,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Skipjack {
+</span><span class="boring">    pub fn new(cv: Cryptovariable) -&gt; Self {
+</span><span class="boring">        Skipjack { cv }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn encrypt_block(&amp;self, block: [u8; 8]) -&gt; [u8; 8] {
+</span><span class="boring">        words_to_bytes(encrypt_words_traced(&amp;self.cv, bytes_to_words(block), |_, _| {}))
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn decrypt_block(&amp;self, block: [u8; 8]) -&gt; [u8; 8] {
+</span><span class="boring">        words_to_bytes(decrypt_words(&amp;self.cv, bytes_to_words(block)))
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn encrypt_u64(&amp;self, block: u64) -&gt; u64 {
+</span><span class="boring">        u64::from_be_bytes(self.encrypt_block(block.to_be_bytes()))
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn decrypt_u64(&amp;self, block: u64) -&gt; u64 {
+</span><span class="boring">        u64::from_be_bytes(self.decrypt_block(block.to_be_bytes()))
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Split 8 bytes into four big-endian words, w1 first.
+</span><span class="boring">pub fn bytes_to_words(b: [u8; 8]) -&gt; Words {
+</span><span class="boring">    [
+</span><span class="boring">        u16::from_be_bytes([b[0], b[1]]),
+</span><span class="boring">        u16::from_be_bytes([b[2], b[3]]),
+</span><span class="boring">        u16::from_be_bytes([b[4], b[5]]),
+</span><span class="boring">        u16::from_be_bytes([b[6], b[7]]),
+</span><span class="boring">    ]
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Join four words back into 8 bytes, w1 first.
+</span><span class="boring">pub fn words_to_bytes(w: Words) -&gt; [u8; 8] {
+</span><span class="boring">    let mut out = [0u8; 8];
+</span><span class="boring">    for (i, word) in w.iter().enumerate() {
+</span><span class="boring">        out[2 * i..2 * i + 2].copy_from_slice(&amp;word.to_be_bytes());
+</span><span class="boring">    }
+</span><span class="boring">    out
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Parse a hex string (spaces allowed) into a fixed-size byte array.
+</span><span class="boring">pub fn hex&lt;const N: usize&gt;(s: &amp;str) -&gt; [u8; N] {
+</span><span class="boring">    let digits: Vec&lt;u8&gt; = s.bytes().filter(|c| !c.is_ascii_whitespace()).collect();
+</span><span class="boring">    assert_eq!(digits.len(), 2 * N, "expected {} hex digits in {:?}", 2 * N, s);
+</span><span class="boring">    let mut out = [0u8; N];
+</span><span class="boring">    for (i, pair) in digits.chunks(2).enumerate() {
+</span><span class="boring">        out[i] = u8::from_str_radix(std::str::from_utf8(pair).unwrap(), 16).unwrap();
+</span><span class="boring">    }
+</span><span class="boring">    out
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">/// Format bytes as lowercase hex.
+</span><span class="boring">pub fn to_hex(bytes: &amp;[u8]) -&gt; String {
+</span><span class="boring">    bytes.iter().map(|b| format!("{:02x}", b)).collect()
+</span><span class="boring">}
+</span>fn main() {
+    assert_eq!(F[0x7a], 0xd6, "example from §II.B.7");
+
+    let mut seen = [false; 256];
+    for &amp;y in F.iter() {
+        assert!(!seen[y as usize], "F is not a permutation");
+        seen[y as usize] = true;
+    }
+    println!("F is a permutation on bytes ✓");
+
+    let mut worst = 0;
+    for dx in 1..256usize {
+        let mut counts = [0u32; 256];
+        for x in 0..256usize {
+            counts[(F[x] ^ F[x ^ dx]) as usize] += 1;
+        }
+        worst = worst.max(*counts.iter().max().unwrap());
+    }
+    println!("differential uniformity of F: {worst}");
+}</code></pre>
+<p>It’s possible the NSA’s suboptimal choice of S-box is present because G applies F in a four-round Feistel structure, so this choice is what fortifies the round function.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../skipjack/g-permutation.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../skipjack/test-vectors.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../skipjack/g-permutation.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../skipjack/test-vectors.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace-2a3cd908.js"></script>
+        <script src="../mode-rust-2c9d5c9a.js"></script>
+        <script src="../editor-16ca416c.js"></script>
+        <script src="../theme-dawn-4493f9c8.js"></script>
+        <script src="../theme-tomorrow_night-9dbe62a9.js"></script>
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
