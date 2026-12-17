@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-33520508.js";
+            window.path_to_searchindex_js = "../searchindex-827d1e84.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-52778724.js"></script>
+        <script src="../toc-65d1ee82.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -176,16 +176,16 @@
                     <main>
                         <h1 id="f-and-g"><a class="header" href="#f-and-g">F and G</a></h1>
 <h2 id="types"><a class="header" href="#types">Types</a></h2>
-<pre><code class="language-rust ignore">/// An 80-bit SKIPJACK cryptovariable (key): 10 bytes, `cv[0]` is the leftmost.
+<pre><code class="language-rust ignore">/// An 80-bit SKIPJACK cryptovariable (key)
 pub type Cryptovariable = [u8; 10];
 
-/// A 64-bit SKIPJACK block viewed as four 16-bit words `[w1, w2, w3, w4]`.
+/// A 64-bit SKIPJACK block viewed as four 16-bit words [w1, w2, w3, w4]
 pub type Words = [u16; 4];</code></pre>
 <h2 id="the-f-table"><a class="header" href="#the-f-table">The F-table</a></h2>
 <p>The <a href="../skipjack/f-table.html">F-table</a> is a <code>const [u8; 256]</code>, indexed directly by the input byte:</p>
-<pre><code class="language-rust ignore">/// The SKIPJACK F-table (spec §II.B.7): a fixed permutation on bytes.
-/// The high nibble of the input selects the row, the low nibble the column,
-/// so `F[0x7a] == 0xd6`.
+<pre><code class="language-rust ignore">/// The SKIPJACK F-table: a fixed permutation on bytes.
+/// The high nibble of the input selects the row and the low nibble indicates the column:
+/// ex. `F[0x7a] == 0xd6`.
 #[rustfmt::skip]
 pub const F: [u8; 256] = [
     0xa3, 0xd7, 0x09, 0x83, 0xf8, 0x48, 0xf6, 0xf4, 0xb3, 0x21, 0x15, 0x78, 0x99, 0xb1, 0xaf, 0xf9,
@@ -207,27 +207,17 @@ pub const F: [u8; 256] = [
 ];</code></pre>
 <h2 id="the-g-permutation"><a class="header" href="#the-g-permutation">The G-permutation</a></h2>
 <p><code>g</code> is a line-by-line transcription of <a href="../skipjack/g-permutation.html">§II.B.5</a>. The <code>key(i)</code> closure handles the mod-10 cryptovariable schedule. <code>u16::to_be_bytes</code> gives <code>[high, low]</code>, which matches the specification’s g<sub>1</sub> ‖ g<sub>2</sub> convention.</p>
-<pre class="playground"><code class="language-rust edition2021"><span class="boring">// SKIPJACK, implemented directly from the NSA/NIST specification:
-</span><span class="boring">//   "SKIPJACK and KEA Algorithm Specifications", Version 2.0, 05/29/1998.
-</span><span class="boring">//
-</span><span class="boring">// This file is pulled into the crate root with `include!` (see lib.rs) and
-</span><span class="boring">// into the mdBook's runnable snippets with mdBook's rustdoc_include, so it must
-</span><span class="boring">// stay valid as top-level code in a single-file program: no `use crate::...`,
-</span><span class="boring">// no inner attributes, no `mod tests`.
-</span><span class="boring">//
-</span><span class="boring">// Conventions (spec §II.B.1 and Annex III): a block is four 16-bit words
-</span><span class="boring">// w1‖w2‖w3‖w4, most significant word first; a word is two bytes, high byte
-</span><span class="boring">// first. The 80-bit cryptovariable (key) is 10 bytes cv[0..=9], cv[0] leftmost.
+<pre class="playground"><code class="language-rust edition2021"><span class="boring">// SKIPJACK, implemented directly from the NSA/NIST specification
 </span><span class="boring">
-</span><span class="boring">/// An 80-bit SKIPJACK cryptovariable (key): 10 bytes, `cv[0]` is the leftmost.
+</span><span class="boring">/// An 80-bit SKIPJACK cryptovariable (key)
 </span><span class="boring">pub type Cryptovariable = [u8; 10];
 </span><span class="boring">
-</span><span class="boring">/// A 64-bit SKIPJACK block viewed as four 16-bit words `[w1, w2, w3, w4]`.
+</span><span class="boring">/// A 64-bit SKIPJACK block viewed as four 16-bit words [w1, w2, w3, w4]
 </span><span class="boring">pub type Words = [u16; 4];
 </span><span class="boring">
-</span><span class="boring">/// The SKIPJACK F-table (spec §II.B.7): a fixed permutation on bytes.
-</span><span class="boring">/// The high nibble of the input selects the row, the low nibble the column,
-</span><span class="boring">/// so `F[0x7a] == 0xd6`.
+</span><span class="boring">/// The SKIPJACK F-table: a fixed permutation on bytes.
+</span><span class="boring">/// The high nibble of the input selects the row and the low nibble indicates the column:
+</span><span class="boring">/// ex. `F[0x7a] == 0xd6`.
 </span><span class="boring">#[rustfmt::skip]
 </span><span class="boring">pub const F: [u8; 256] = [
 </span><span class="boring">    0xa3, 0xd7, 0x09, 0x83, 0xf8, 0x48, 0xf6, 0xf4, 0xb3, 0x21, 0x15, 0x78, 0x99, 0xb1, 0xaf, 0xf9,
@@ -248,13 +238,8 @@ pub const F: [u8; 256] = [
 </span><span class="boring">    0x5e, 0x6c, 0xa9, 0x13, 0x57, 0x25, 0xb5, 0xe3, 0xbd, 0xa8, 0x3a, 0x01, 0x05, 0x59, 0x2a, 0x46,
 </span><span class="boring">];
 </span><span class="boring">
-</span>/// The G-permutation G^k on 16-bit words (spec §II.B.5): a four-round Feistel
-/// network on the bytes g1‖g2, where round i uses F and key byte cv[(4k+i-3) mod 10].
-///
-///   g3 = F(g2 ⊕ cv[4k])   ⊕ g1
-///   g4 = F(g3 ⊕ cv[4k+1]) ⊕ g2
-///   g5 = F(g4 ⊕ cv[4k+2]) ⊕ g3
-///   g6 = F(g5 ⊕ cv[4k+3]) ⊕ g4        G^k(g1‖g2) = g5‖g6
+</span>/// The G-permutation G^k on 16-bit words: a four-round Feistel network on
+/// bytes g1‖g2, where round i uses F and key byte cv[(4k+i-3) mod 10]
 pub fn g(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
     let [g1, g2] = w.to_be_bytes();
     let key = |i: usize| cv[(4 * k + i) % 10];
@@ -265,8 +250,7 @@ pub fn g(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
     u16::from_be_bytes([g5, g6])
 }
 
-/// The inverse permutation [G^k]^-1: run the Feistel rounds backwards,
-/// g_{i-2} = F(g_{i-1} ⊕ cv[4k+i-3]) ⊕ g_i.
+/// The inverse permutation: runs the Feistel rounds backwards
 pub fn g_inv(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
     let [g5, g6] = w.to_be_bytes();
     let key = |i: usize| cv[(4 * k + i) % 10];
@@ -277,42 +261,40 @@ pub fn g_inv(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
     u16::from_be_bytes([g1, g2])
 }
 <span class="boring">
-</span><span class="boring">/// Rule A (spec §II.B.3), taking the state from step k to step k+1.
-</span><span class="boring">/// `counter` is counter^k, which equals k + 1 during encryption.
+</span><span class="boring">/// Rule A, taking the state from step k to step k+1
+</span><span class="boring">/// counter is counter^k = k + 1 during encryption
 </span><span class="boring">pub fn rule_a(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
 </span><span class="boring">    let [w1, w2, w3, w4] = w;
 </span><span class="boring">    let gw1 = g(k, w1, cv);
 </span><span class="boring">    [gw1 ^ w4 ^ counter, gw1, w2, w3]
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Rule B (spec §II.B.3), taking the state from step k to step k+1.
+</span><span class="boring">/// Rule B, taking the state from step k to step k+1.
 </span><span class="boring">pub fn rule_b(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
 </span><span class="boring">    let [w1, w2, w3, w4] = w;
 </span><span class="boring">    [w4, g(k, w1, cv), w1 ^ w2 ^ counter, w3]
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Rule A^-1, taking the state from step k back to step k-1.
-</span><span class="boring">/// `counter` is counter^(k-1), which equals k during decryption.
+</span><span class="boring">/// Rule A^-1, taking the state from step k to step k-1
 </span><span class="boring">pub fn rule_a_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
 </span><span class="boring">    let [w1, w2, w3, w4] = w;
 </span><span class="boring">    [g_inv(k - 1, w2, cv), w3, w4, w1 ^ w2 ^ counter]
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Rule B^-1, taking the state from step k back to step k-1.
+</span><span class="boring">/// Rule B^-1, taking the state from step k to step k-1
 </span><span class="boring">pub fn rule_b_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
 </span><span class="boring">    let [w1, w2, w3, w4] = w;
 </span><span class="boring">    let w1_prev = g_inv(k - 1, w2, cv);
 </span><span class="boring">    [w1_prev, w1_prev ^ w3 ^ counter, w4, w1]
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Which stepping rule SKIPJACK applies at step k (0 ≤ k &lt; 32) during encryption:
-</span><span class="boring">/// 8 steps of A, 8 of B, 8 of A, 8 of B (spec §II.B.4).
+</span><span class="boring">/// Which stepping rule SKIPJACK applies at step k (0 ≤ k &lt; 32) during encryption
 </span><span class="boring">pub fn uses_rule_a(k: usize) -&gt; bool {
 </span><span class="boring">    (k / 8) % 2 == 0
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Encrypt one block given as words, calling `trace(k, state)` for every
-</span><span class="boring">/// intermediate state w^0 … w^32 (the table in spec Annex III.A).
+</span><span class="boring">/// Encrypt one block given as words, calling trace(k, state) for every
+</span><span class="boring">/// intermediate state
 </span><span class="boring">pub fn encrypt_words_traced(
 </span><span class="boring">    cv: &amp;Cryptovariable,
 </span><span class="boring">    mut w: Words,
@@ -320,7 +302,7 @@ pub fn g_inv(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
 </span><span class="boring">) -&gt; Words {
 </span><span class="boring">    trace(0, w);
 </span><span class="boring">    for k in 0..32 {
-</span><span class="boring">        let counter = (k + 1) as u16; // "Start the counter at 1 … increments by one after each step"
+</span><span class="boring">        let counter = (k + 1) as u16; // bc counter starts at 1
 </span><span class="boring">        w = if uses_rule_a(k) {
 </span><span class="boring">            rule_a(w, k, counter, cv)
 </span><span class="boring">        } else {
@@ -331,8 +313,7 @@ pub fn g_inv(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
 </span><span class="boring">    w
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Decrypt one block given as words: run steps 32 → 0 with the inverse rules,
-</span><span class="boring">/// starting the counter at 32 and decrementing it after every step.
+</span><span class="boring">/// Decrypt one block
 </span><span class="boring">pub fn decrypt_words(cv: &amp;Cryptovariable, mut w: Words) -&gt; Words {
 </span><span class="boring">    for k in (1..=32).rev() {
 </span><span class="boring">        let counter = k as u16;
@@ -410,13 +391,21 @@ pub fn g_inv(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
 </span>
 fn main() {
     let cv: Cryptovariable = hex("00998877665544332211");
-    // G^0 applied to w1 of the test-vector plaintext.
+    // G^0 applied to w1 of the test vector's plaintext
     let w = 0x3322;
     let out = g(0, w, &amp;cv);
     println!("G^0({w:04x}) = {out:04x}");
     assert_eq!(g_inv(0, out, &amp;cv), w);
+    assert_eq!(out, 0x0baf); // w2 of row 1 in the test vector table
 
-    // G^k really is a permutation on all 65,536 words, for every step k.
+    // Rule A's new w1: G^0(w1) xor w4 xor counter
+    let w4 = 0xbbaa;
+    let counter = 1;
+    let new_w1 = out ^ w4 ^ counter;
+    println!("G^0({w:04x}) ^ {w4:04x} ^ {counter:04x} = {new_w1:04x}");
+    assert_eq!(new_w1, 0xb004); // w1 of row 1 in the test vector table
+
+    // check that G^k really is a permutation on all 65,536 words, for every step k.
     for k in 0..32 {
         let mut seen = vec![false; 1 &lt;&lt; 16];
         for w in 0..=u16::MAX {
@@ -425,7 +414,7 @@ fn main() {
             seen[y] = true;
         }
     }
-    println!("G^k is a bijection on V^16 for k = 0..31 ✓");
+    println!("G^k is a bijection on V^16 for k = 0..31");
 }</code></pre>
 <p>Rule A’s first step computes G<sup>0</sup>(w<sub>1</sub>) and XORs it with w<sub>4</sub> = <code>bbaa</code> and counter = 1. The result should be <code>b004</code>, the first word of row 1 in the <a href="../skipjack/test-vectors.html">test vector table</a>.</p>
 

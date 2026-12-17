@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-33520508.js";
+            window.path_to_searchindex_js = "../searchindex-827d1e84.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-52778724.js"></script>
+        <script src="../toc-65d1ee82.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -174,47 +174,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="blazes-experimental-observations"><a class="header" href="#blazes-experimental-observations">Blaze’s Experimental Observations</a></h1>
-<h2 id="the-interface"><a class="header" href="#the-interface">The interface</a></h2>
-<p>EES devices “generate and load LEAFs along with the FIPS-81 initialization vectors.” The devices provide generate IV and load IV operations on 192-bit fields: a 64-bit IV concatenated with the 128-bit encrypted LEAF. “The load IV operation fails if the associated LEAF does not pass an integrity check,” and a device will not decrypt until it has loaded a valid one.</p>
-<h2 id="what-the-experiments-showed-12"><a class="header" href="#what-the-experiments-showed-12">What the experiments showed (§1.2)</a></h2>
-<p>Blaze’s experiments established the following:</p>
+                        <h1 id="experimental-observations"><a class="header" href="#experimental-observations">Experimental Observations</a></h1>
+<h2 id="interface"><a class="header" href="#interface">Interface</a></h2>
+<p>EES devices “generate and load LEAFs along with the FIPS-81 initialization vectors” according to Blaze’s paper. The devices provide operations to generate and load initialization vectors on 192-bit fields of a 64-bit IV concatenated with the 128-bit encrypted LEAF. Blaze writes, “The load IV operation fails if the associated LEAF does not pass an integrity check,” and a device will not decrypt until it has loaded a valid one.</p>
+<h2 id="experimental-results"><a class="header" href="#experimental-results">Experimental results</a></h2>
+<p>Blaze’s experiments established that LEAF integrity is verified entirely via the checksum. He found that the receiving chip cannot confirm the unit ID or the encrypted session key since it does not know the sender’s UID or unit key. This meant that the LEAF must be testable “based only on known information (such as the cleartext session key and IV).”</p>
+<p>Next, he found that the checksum includes the current IV by showing that generating a new IV changes the LEAF and the receiver refuses the wrong IV for a given LEAF. The checksum also must include the cleartext session key and the other LEAF fields since flipping any single bit of the 128-bit LEAF causes it to be rejected.</p>
+<p>Here he also found that the LEAF encryption modified all 128 bits, and by a brute force search, he showed that “A brute-force search of the LEAF space for a valid LEAF requires about 2<sup>16</sup> operations,” so the checksum is only 16 bits.</p>
+<h2 id="rogue-applications"><a class="header" href="#rogue-applications">Rogue applications</a></h2>
+<p>Blaze posed the danger of this vulnerability as a potential for “rogue applications” to break the intended protocol and circumvent the protocol. He posed two types of rogue applications which could stand to benefit:</p>
 <ul>
-<li><strong>LEAF integrity is verified entirely via the checksum.</strong> The receiving chip cannot
-confirm the unit ID or the encrypted session key, since it does not know the sender’s UID
-or unit key. The LEAF must be testable “based only on known information (such as the
-cleartext session key and IV).”</li>
-<li><strong>The checksum includes the current IV.</strong> Generating a new IV changes the LEAF, and the
-receiver refuses the wrong IV for a given LEAF.</li>
-<li><strong>The checksum includes the cleartext session key.</strong> LEAFs from a previous session key
-are rejected, so old LEAFs cannot be reused.</li>
-<li><strong>The checksum includes the other LEAF fields.</strong> Flipping any single bit of the 128-bit
-LEAF causes it to be rejected.</li>
-<li><strong>The LEAF encryption diffuses across all 128 bits.</strong> A new IV changes the entire LEAF,
-so the mode is “not exactly as specified in released documents.”</li>
-<li><strong>The checksum really is 16 bits.</strong> “A brute-force search of the LEAF space for a valid
-LEAF requires about 2<sup>16</sup> operations.”</li>
+<li>Non-interoperable: applications which could only communicate with other rogue applications having agreed upon LEAF qualities to obscure or omit</li>
+<li>Interoperable: applications which could pretend to follow the protocol on a network with honest devices by forging an interchangeable LEAF, but which would evade attempted decryption through the LEAF</li>
 </ul>
-<p>Our <a href="model.html">model of an EES device</a> is built to satisfy every one of these
-observations, and the crate’s tests (<code>tests/ees.rs</code>) check that it does.</p>
-<h2 id="two-classes-of-rogue-applications"><a class="header" href="#two-classes-of-rogue-applications">Two classes of rogue applications</a></h2>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr><th>Class</th><th>Can talk to</th><th>Technique</th><th>Book chapter</th></tr>
-</thead>
-<tbody>
-<tr><td><strong>Non-interoperable</strong></td><td>only other rogues</td><td>avoid sending the LEAF at all (“LEAF feedback”), or obscure it</td><td><a href="leaf-feedback.html">LEAF Feedback</a></td></tr>
-<tr><td><strong>Interoperable</strong></td><td>legal, unmodified EES devices</td><td>send a <em>forged</em> LEAF that passes the checksum</td><td><a href="brute-force.html">Brute-Force LEAF Search</a></td></tr>
-</tbody>
-</table>
-</div>
-<p>The second class is the dangerous one: “such rogue applications would be operationally
-equivalent to their legal counterparts without being subject to government access.”</p>
-<blockquote>
-<p>Blaze credits Ken Shirriff’s sci.crypt posting of 01/27/1994 as the first observation
-that LEAF checksums might be vulnerable to brute-force spoofing.</p>
-</blockquote>
+<p>Blaze wrote that the second class is the more dangerous since “such rogue applications would be operationally
+equivalent to their legal counterparts without being subject to government access,” allowing criminal evasion antithetical to the surveillance technology.</p>
 
                     </main>
 

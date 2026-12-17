@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-33520508.js";
+            window.path_to_searchindex_js = "../searchindex-827d1e84.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-52778724.js"></script>
+        <script src="../toc-65d1ee82.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -175,25 +175,25 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="crate-layout-and-running-the-code"><a class="header" href="#crate-layout-and-running-the-code">Crate Layout and Running the Code</a></h1>
-<p>The implementation lives in the <code>clipper</code> crate under <code>code/</code>:</p>
+<p>The implementation is laid out as follows:</p>
 <pre><code class="language-text">clipper-chips/
 ├── book.toml               mdBook configuration
 ├── src/                    this book (Markdown)
-└── code/                   the `clipper` crate
+└── code/                   the clipper crate
     ├── Cargo.toml
     ├── src/
-    │   ├── lib.rs          include!s the three files below at the crate root
-    │   ├── skipjack.rs     SKIPJACK: F, G, rules A/B, encrypt/decrypt
+    │   ├── lib.rs          includes the other three files at the crate root
+    │   ├── skipjack.rs     SKIPJACK implementation
     │   ├── ees.rs          model of an EES device, escrow agents, LEAF, wiretap
-    │   └── attack.rs       Blaze's brute-force LEAF search
+    │   └── attack.rs       brute-force LEAF search
     ├── examples/
     │   ├── test_vector.rs  prints the Annex III.A round table
-    │   └── leaf_forgery.rs end-to-end attack demo, timed
+    │   └── leaf_forgery.rs end-to-end attack demo
     └── tests/
-        ├── skipjack.rs     NIST vector, all 33 intermediate states, cross-check vs. the `skipjack` crate
-        └── ees.rs          legitimate wiretap, LEAF rejection, forged-LEAF acceptance
+        ├── skipjack.rs     check against the crates.io implementation of the NIST vector with all intermediate states
+        └── ees.rs          demo of LEAF rejection
 </code></pre>
-<p>The Rust Playground can only compile a single file and cannot see this crate. To keep each listing in the book runnable <em>and</em> identical to the tested code, the three source files are written as plain top-level items, with no <code>mod</code> declarations and no <code>use crate::…</code>:</p>
+<p>The Rust Playground can only compile a single file and cannot see this crate. To keep each listing in the book runnable and identical to the tested code, the three source files are written as plain top-level items.</p>
 <p>I referred to the <a href="https://crates.io/crates/skipjack"><code>skipjack</code></a> crate by William Woodruff and used a test suite to check that both implementations agree on random key/block pairs.</p>
 <h2 id="run-it-yourself"><a class="header" href="#run-it-yourself">Run it yourself</a></h2>
 <pre><code class="language-sh">cd code

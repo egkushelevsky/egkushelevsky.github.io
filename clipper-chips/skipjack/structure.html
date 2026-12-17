@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-33520508.js";
+            window.path_to_searchindex_js = "../searchindex-827d1e84.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-52778724.js"></script>
+        <script src="../toc-65d1ee82.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -176,22 +176,12 @@
                     <main>
                         <h1 id="notation-and-basic-structure"><a class="header" href="#notation-and-basic-structure">Notation and Basic Structure</a></h1>
 <h2 id="notation-iib1"><a class="header" href="#notation-iib1">Notation (§II.B.1)</a></h2>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr><th>Symbol</th><th>Meaning</th></tr>
-</thead>
-<tbody>
-<tr><td>V<sup>n</sup></td><td>the set of all <em>n</em>-bit values</td></tr>
-<tr><td>word</td><td>an element of V<sup>16</sup>, a 16-bit value</td></tr>
-<tr><td>byte</td><td>an element of V<sup>8</sup>, an 8-bit value</td></tr>
-<tr><td>permutation on V<sup>n</sup></td><td>an invertible function V<sup>n</sup> → V<sup>n</sup>. The <em>values</em> are permuted, not the bits within a value</td></tr>
-<tr><td>X ⊕ Y</td><td>bitwise exclusive-or</td></tr>
-<tr><td>X ‖ Y</td><td>concatenation. For bytes X and Y, X ‖ Y = X × 2<sup>8</sup> + Y is a word, with X the high-order byte</td></tr>
-</tbody>
-</table>
-</div>
-<p>Throughout, the most significant bit, byte, or word is written on the left (Annex III). A 64-bit block is the four words w<sub>1</sub> ‖ w<sub>2</sub> ‖ w<sub>3</sub> ‖ w<sub>4</sub>. The 80-bit cryptovariable is the ten bytes cv<sub>0</sub> … cv<sub>9</sub>, with cv<sub>0</sub> leftmost.</p>
+<ul>
+<li>V<sup>n</sup>: the set of all n-bit values</li>
+<li>Permutation on V<sup>n</sup>: an invertible function V<sup>n</sup> → V<sup>n</sup>. The values are permuted, not the bits within a value.</li>
+<li>Notation: G<sup>k</sup>: the G-permutation keyed for step <code>k</code>.</li>
+</ul>
+<p>Throughout, the most significant bit, byte, or word is written on the left (Annex III). A 64-bit block is the four words w<sub>1</sub> ‖ w<sub>2</sub> ‖ w<sub>3</sub> ‖ w<sub>4</sub>. The 80-bit cryptovariable is the ten bytes cv<sub>0</sub> … cv<sub>9</sub>, with cv<sub>0</sub> being the leftmost byte.</p>
 <h2 id="basic-structure-iib2"><a class="header" href="#basic-structure-iib2">Basic structure (§II.B.2)</a></h2>
 <p>SKIPJACK encrypts a 4-word block by alternating between two stepping rules, A and B, for a total of 32 steps. Each step uses a 16-bit <strong>counter</strong>, and one word passes through a key-dependent permutation <strong>G</strong> on V<sup>16</sup>.</p>
 <p>A step of Rule A does the following:</p>
@@ -205,8 +195,7 @@
 <p>Rule B works similarly, but mixes the old w<sub>1</sub> and the counter into w<sub>3</sub> instead
 of into w<sub>1</sub>:</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="../images/stepping-rules.png" alt="SKIPJACK stepping rules"><span class="img-wrapper"><img src="../images/stepping-rules.png" alt="SKIPJACK stepping rules"></span></label></p>
-<p><em>Figure 5 of the SKIPJACK specification: “SKIPJACK Stepping Rules.”</em></p>
-<p>Viewed as a whole, SKIPJACK is an unbalanced Feistel network. Each step applies one 16-bit keyed permutation (G) to a single word and XORs it into another word as the four-word register rotates. One step is cheap, so security comes from the number of steps: G is applied 32 times per block, using all 10 key bytes many times over.</p>
+<p>SKIPJACK is an unbalanced Feistel network, or a cipher which unevenly splits a block and has one part perform a transformation on the rest in rounds. Each step applies one 16-bit keyed permutation G to a single word and XORs it into another word as the four-word register rotates. One step is cheap, so the security comes from the number of steps: G is applied 32 times per block, using all 10 key bytes many times over.</p>
 
                     </main>
 

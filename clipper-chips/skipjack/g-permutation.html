@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-33520508.js";
+            window.path_to_searchindex_js = "../searchindex-827d1e84.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-52778724.js"></script>
+        <script src="../toc-65d1ee82.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -176,8 +176,8 @@
                     <main>
                         <h1 id="the-g-permutation-and-key-schedule"><a class="header" href="#the-g-permutation-and-key-schedule">The G-Permutation and Key Schedule</a></h1>
 <h2 id="g-permutation-iib5"><a class="header" href="#g-permutation-iib5">G-permutation (§II.B.5)</a></h2>
-<p>G<sup>k</sup> is a cryptovariable-dependent permutation on V<sup>16</sup>: a four-round Feistel network on the two bytes of a word. Its round function is the fixed F-table, and each round mixes in one byte of the key.</p>
-<p>Recursively, with <em>w</em> = g<sub>1</sub> ‖ g<sub>2</sub>:</p>
+<p>G<sup>k</sup> is a cryptovariable-dependent permutation on V<sup>16</sup>, a four-round Feistel network on the two bytes of a word. Its round function is the fixed F-table, and each round mixes in one byte of the key.</p>
+<p>Recursively, with w = g<sub>1</sub> ‖ g<sub>2</sub>:</p>
 <p>G<sup>k</sup>(g<sub>1</sub> ‖ g<sub>2</sub>) = g<sub>5</sub> ‖ g<sub>6</sub>, where g<sub>i</sub> = F(g<sub>i−1</sub> ⊕ cv<sub>4k+i−3</sub>) ⊕ g<sub>i−2</sub></p>
 <p>Spelled out:</p>
 <pre><code class="language-text">g3 = F(g2 ⊕ cv[4k    ]) ⊕ g1
@@ -186,10 +186,8 @@ g5 = F(g4 ⊕ cv[4k + 2]) ⊕ g3
 g6 = F(g5 ⊕ cv[4k + 3]) ⊕ g4
 </code></pre>
 <p>The inverse [G<sup>k</sup>]<sup>−1</sup>(g<sub>5</sub> ‖ g<sub>6</sub>) = g<sub>1</sub> ‖ g<sub>2</sub>
-runs the same rounds backwards: g<sub>i−2</sub> = F(g<sub>i−1</sub> ⊕ cv<sub>4k+i−3</sub>) ⊕ g<sub>i</sub>. Because this is a Feistel network, F itself never has to be inverted, although it happens to be a
-permutation.</p>
+runs the same rounds backwards: g<sub>i−2</sub> = F(g<sub>i−1</sub> ⊕ cv<sub>4k+i−3</sub>) ⊕ g<sub>i</sub>. Because this is a Feistel network, F itself never has to be inverted.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="../images/g-permutation.png" alt="G-permutation diagram"><span class="img-wrapper"><img src="../images/g-permutation.png" alt="G-permutation diagram"></span></label></p>
-<p><em>Figure 6 of the SKIPJACK specification: “G-permutation diagram”</em></p>
 <h2 id="cryptovariable-schedule-iib6"><a class="header" href="#cryptovariable-schedule-iib6">Cryptovariable schedule (§II.B.6)</a></h2>
 <p>There is no key schedule: Each step consumes the next 4 key bytes, wrapping around. Because gcd(4, 10) = 2, the starting offset cycles with period 5:</p>
 <div class="table-wrapper">

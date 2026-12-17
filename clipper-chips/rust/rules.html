@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-33520508.js";
+            window.path_to_searchindex_js = "../searchindex-827d1e84.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-52778724.js"></script>
+        <script src="../toc-65d1ee82.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -175,28 +175,18 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="rules-a-and-b"><a class="header" href="#rules-a-and-b">Rules A and B</a></h1>
-<p>Each rule is a pure function from the state at step k to the state at step k ± 1, and mirrors the <a href="../skipjack/stepping-rules.html">equation tables</a> directly. Destructuring <code>let [w1, w2, w3, w4] = w;</code> keeps the code readable, and returning a new array avoids the classic bug of overwriting a word before it is read.</p>
-<pre class="playground"><code class="language-rust edition2021"><span class="boring">// SKIPJACK, implemented directly from the NSA/NIST specification:
-</span><span class="boring">//   "SKIPJACK and KEA Algorithm Specifications", Version 2.0, 05/29/1998.
-</span><span class="boring">//
-</span><span class="boring">// This file is pulled into the crate root with `include!` (see lib.rs) and
-</span><span class="boring">// into the mdBook's runnable snippets with mdBook's rustdoc_include, so it must
-</span><span class="boring">// stay valid as top-level code in a single-file program: no `use crate::...`,
-</span><span class="boring">// no inner attributes, no `mod tests`.
-</span><span class="boring">//
-</span><span class="boring">// Conventions (spec §II.B.1 and Annex III): a block is four 16-bit words
-</span><span class="boring">// w1‖w2‖w3‖w4, most significant word first; a word is two bytes, high byte
-</span><span class="boring">// first. The 80-bit cryptovariable (key) is 10 bytes cv[0..=9], cv[0] leftmost.
+<p>Each rule illustrates a transformation from the state at step k to the state at step k + 1, in accordance with the <a href="../skipjack/stepping-rules.html">equation tables</a>. I destructured <code>w</code> into <code>[w1, w2, w3, w4]</code> to keep the code readable.</p>
+<pre class="playground"><code class="language-rust edition2021"><span class="boring">// SKIPJACK, implemented directly from the NSA/NIST specification
 </span><span class="boring">
-</span><span class="boring">/// An 80-bit SKIPJACK cryptovariable (key): 10 bytes, `cv[0]` is the leftmost.
+</span><span class="boring">/// An 80-bit SKIPJACK cryptovariable (key)
 </span><span class="boring">pub type Cryptovariable = [u8; 10];
 </span><span class="boring">
-</span><span class="boring">/// A 64-bit SKIPJACK block viewed as four 16-bit words `[w1, w2, w3, w4]`.
+</span><span class="boring">/// A 64-bit SKIPJACK block viewed as four 16-bit words [w1, w2, w3, w4]
 </span><span class="boring">pub type Words = [u16; 4];
 </span><span class="boring">
-</span><span class="boring">/// The SKIPJACK F-table (spec §II.B.7): a fixed permutation on bytes.
-</span><span class="boring">/// The high nibble of the input selects the row, the low nibble the column,
-</span><span class="boring">/// so `F[0x7a] == 0xd6`.
+</span><span class="boring">/// The SKIPJACK F-table: a fixed permutation on bytes.
+</span><span class="boring">/// The high nibble of the input selects the row and the low nibble indicates the column:
+</span><span class="boring">/// ex. `F[0x7a] == 0xd6`.
 </span><span class="boring">#[rustfmt::skip]
 </span><span class="boring">pub const F: [u8; 256] = [
 </span><span class="boring">    0xa3, 0xd7, 0x09, 0x83, 0xf8, 0x48, 0xf6, 0xf4, 0xb3, 0x21, 0x15, 0x78, 0x99, 0xb1, 0xaf, 0xf9,
@@ -217,13 +207,8 @@
 </span><span class="boring">    0x5e, 0x6c, 0xa9, 0x13, 0x57, 0x25, 0xb5, 0xe3, 0xbd, 0xa8, 0x3a, 0x01, 0x05, 0x59, 0x2a, 0x46,
 </span><span class="boring">];
 </span><span class="boring">
-</span><span class="boring">/// The G-permutation G^k on 16-bit words (spec §II.B.5): a four-round Feistel
-</span><span class="boring">/// network on the bytes g1‖g2, where round i uses F and key byte cv[(4k+i-3) mod 10].
-</span><span class="boring">///
-</span><span class="boring">///   g3 = F(g2 ⊕ cv[4k])   ⊕ g1
-</span><span class="boring">///   g4 = F(g3 ⊕ cv[4k+1]) ⊕ g2
-</span><span class="boring">///   g5 = F(g4 ⊕ cv[4k+2]) ⊕ g3
-</span><span class="boring">///   g6 = F(g5 ⊕ cv[4k+3]) ⊕ g4        G^k(g1‖g2) = g5‖g6
+</span><span class="boring">/// The G-permutation G^k on 16-bit words: a four-round Feistel network on
+</span><span class="boring">/// bytes g1‖g2, where round i uses F and key byte cv[(4k+i-3) mod 10]
 </span><span class="boring">pub fn g(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
 </span><span class="boring">    let [g1, g2] = w.to_be_bytes();
 </span><span class="boring">    let key = |i: usize| cv[(4 * k + i) % 10];
@@ -234,8 +219,7 @@
 </span><span class="boring">    u16::from_be_bytes([g5, g6])
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// The inverse permutation [G^k]^-1: run the Feistel rounds backwards,
-</span><span class="boring">/// g_{i-2} = F(g_{i-1} ⊕ cv[4k+i-3]) ⊕ g_i.
+</span><span class="boring">/// The inverse permutation: runs the Feistel rounds backwards
 </span><span class="boring">pub fn g_inv(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
 </span><span class="boring">    let [g5, g6] = w.to_be_bytes();
 </span><span class="boring">    let key = |i: usize| cv[(4 * k + i) % 10];
@@ -246,42 +230,40 @@
 </span><span class="boring">    u16::from_be_bytes([g1, g2])
 </span><span class="boring">}
 </span><span class="boring">
-</span>/// Rule A (spec §II.B.3), taking the state from step k to step k+1.
-/// `counter` is counter^k, which equals k + 1 during encryption.
+</span>/// Rule A, taking the state from step k to step k+1
+/// counter is counter^k = k + 1 during encryption
 pub fn rule_a(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
     let [w1, w2, w3, w4] = w;
     let gw1 = g(k, w1, cv);
     [gw1 ^ w4 ^ counter, gw1, w2, w3]
 }
 
-/// Rule B (spec §II.B.3), taking the state from step k to step k+1.
+/// Rule B, taking the state from step k to step k+1.
 pub fn rule_b(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
     let [w1, w2, w3, w4] = w;
     [w4, g(k, w1, cv), w1 ^ w2 ^ counter, w3]
 }
 
-/// Rule A^-1, taking the state from step k back to step k-1.
-/// `counter` is counter^(k-1), which equals k during decryption.
+/// Rule A^-1, taking the state from step k to step k-1
 pub fn rule_a_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
     let [w1, w2, w3, w4] = w;
     [g_inv(k - 1, w2, cv), w3, w4, w1 ^ w2 ^ counter]
 }
 
-/// Rule B^-1, taking the state from step k back to step k-1.
+/// Rule B^-1, taking the state from step k to step k-1
 pub fn rule_b_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
     let [w1, w2, w3, w4] = w;
     let w1_prev = g_inv(k - 1, w2, cv);
     [w1_prev, w1_prev ^ w3 ^ counter, w4, w1]
 }
 <span class="boring">
-</span><span class="boring">/// Which stepping rule SKIPJACK applies at step k (0 ≤ k &lt; 32) during encryption:
-</span><span class="boring">/// 8 steps of A, 8 of B, 8 of A, 8 of B (spec §II.B.4).
+</span><span class="boring">/// Which stepping rule SKIPJACK applies at step k (0 ≤ k &lt; 32) during encryption
 </span><span class="boring">pub fn uses_rule_a(k: usize) -&gt; bool {
 </span><span class="boring">    (k / 8) % 2 == 0
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Encrypt one block given as words, calling `trace(k, state)` for every
-</span><span class="boring">/// intermediate state w^0 … w^32 (the table in spec Annex III.A).
+</span><span class="boring">/// Encrypt one block given as words, calling trace(k, state) for every
+</span><span class="boring">/// intermediate state
 </span><span class="boring">pub fn encrypt_words_traced(
 </span><span class="boring">    cv: &amp;Cryptovariable,
 </span><span class="boring">    mut w: Words,
@@ -289,7 +271,7 @@ pub fn rule_b_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&g
 </span><span class="boring">) -&gt; Words {
 </span><span class="boring">    trace(0, w);
 </span><span class="boring">    for k in 0..32 {
-</span><span class="boring">        let counter = (k + 1) as u16; // "Start the counter at 1 … increments by one after each step"
+</span><span class="boring">        let counter = (k + 1) as u16; // bc counter starts at 1
 </span><span class="boring">        w = if uses_rule_a(k) {
 </span><span class="boring">            rule_a(w, k, counter, cv)
 </span><span class="boring">        } else {
@@ -300,8 +282,7 @@ pub fn rule_b_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&g
 </span><span class="boring">    w
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Decrypt one block given as words: run steps 32 → 0 with the inverse rules,
-</span><span class="boring">/// starting the counter at 32 and decrementing it after every step.
+</span><span class="boring">/// Decrypt one block
 </span><span class="boring">pub fn decrypt_words(cv: &amp;Cryptovariable, mut w: Words) -&gt; Words {
 </span><span class="boring">    for k in (1..=32).rev() {
 </span><span class="boring">        let counter = k as u16;
@@ -381,20 +362,20 @@ fn main() {
     let cv: Cryptovariable = hex("00998877665544332211");
     let w0: Words = [0x3322, 0x1100, 0xddcc, 0xbbaa];
 
-    // One step of each rule, then undo it.
+    // Demo: do and undo one step of each rule
     let a = rule_a(w0, 0, 1, &amp;cv);
     let b = rule_b(w0, 0, 1, &amp;cv);
     println!("w^0          = {:04x?}", w0);
     println!("A(w^0)       = {:04x?}", a);
     println!("B(w^0)       = {:04x?}", b);
+
+    // confirm that undoing the rules works
     assert_eq!(rule_a_inv(a, 1, 1, &amp;cv), w0);
     assert_eq!(rule_b_inv(b, 1, 1, &amp;cv), w0);
-    println!("A^-1 and B^-1 undo them ✓");
 
     // Row 1 of the NIST table is A(w^0):
     assert_eq!(a, [0xb004, 0x0baf, 0x1100, 0xddcc]);
 }</code></pre>
-<p>Note the argument conventions: <code>rule_a(w, k, counter, cv)</code> takes the step being performed, while <code>rule_a_inv(w, k, counter, cv)</code> takes the step being undone and internally uses G<sup>k−1</sup>.</p>
 
                     </main>
 

@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-33520508.js";
+            window.path_to_searchindex_js = "../searchindex-827d1e84.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-52778724.js"></script>
+        <script src="../toc-65d1ee82.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -201,27 +201,17 @@ the LEAF (<a href="recovery.html">Phase 2</a>).</li>
 </ol>
 <h2 id="setup-in-code"><a class="header" href="#setup-in-code">Setup in code</a></h2>
 <p>The <code>program_chip</code> function models this ceremony. At the end, each agency holds and encrypted half, and the chip holds the XOR of the halves inside its tamper-resistant boundary with no way to read it back out.</p>
-<pre class="playground"><code class="language-rust edition2021"><span class="boring">// SKIPJACK, implemented directly from the NSA/NIST specification:
-</span><span class="boring">//   "SKIPJACK and KEA Algorithm Specifications", Version 2.0, 05/29/1998.
-</span><span class="boring">//
-</span><span class="boring">// This file is pulled into the crate root with `include!` (see lib.rs) and
-</span><span class="boring">// into the mdBook's runnable snippets with mdBook's rustdoc_include, so it must
-</span><span class="boring">// stay valid as top-level code in a single-file program: no `use crate::...`,
-</span><span class="boring">// no inner attributes, no `mod tests`.
-</span><span class="boring">//
-</span><span class="boring">// Conventions (spec §II.B.1 and Annex III): a block is four 16-bit words
-</span><span class="boring">// w1‖w2‖w3‖w4, most significant word first; a word is two bytes, high byte
-</span><span class="boring">// first. The 80-bit cryptovariable (key) is 10 bytes cv[0..=9], cv[0] leftmost.
+<pre class="playground"><code class="language-rust edition2021"><span class="boring">// SKIPJACK, implemented directly from the NSA/NIST specification
 </span><span class="boring">
-</span><span class="boring">/// An 80-bit SKIPJACK cryptovariable (key): 10 bytes, `cv[0]` is the leftmost.
+</span><span class="boring">/// An 80-bit SKIPJACK cryptovariable (key)
 </span><span class="boring">pub type Cryptovariable = [u8; 10];
 </span><span class="boring">
-</span><span class="boring">/// A 64-bit SKIPJACK block viewed as four 16-bit words `[w1, w2, w3, w4]`.
+</span><span class="boring">/// A 64-bit SKIPJACK block viewed as four 16-bit words [w1, w2, w3, w4]
 </span><span class="boring">pub type Words = [u16; 4];
 </span><span class="boring">
-</span><span class="boring">/// The SKIPJACK F-table (spec §II.B.7): a fixed permutation on bytes.
-</span><span class="boring">/// The high nibble of the input selects the row, the low nibble the column,
-</span><span class="boring">/// so `F[0x7a] == 0xd6`.
+</span><span class="boring">/// The SKIPJACK F-table: a fixed permutation on bytes.
+</span><span class="boring">/// The high nibble of the input selects the row and the low nibble indicates the column:
+</span><span class="boring">/// ex. `F[0x7a] == 0xd6`.
 </span><span class="boring">#[rustfmt::skip]
 </span><span class="boring">pub const F: [u8; 256] = [
 </span><span class="boring">    0xa3, 0xd7, 0x09, 0x83, 0xf8, 0x48, 0xf6, 0xf4, 0xb3, 0x21, 0x15, 0x78, 0x99, 0xb1, 0xaf, 0xf9,
@@ -242,13 +232,8 @@ the LEAF (<a href="recovery.html">Phase 2</a>).</li>
 </span><span class="boring">    0x5e, 0x6c, 0xa9, 0x13, 0x57, 0x25, 0xb5, 0xe3, 0xbd, 0xa8, 0x3a, 0x01, 0x05, 0x59, 0x2a, 0x46,
 </span><span class="boring">];
 </span><span class="boring">
-</span><span class="boring">/// The G-permutation G^k on 16-bit words (spec §II.B.5): a four-round Feistel
-</span><span class="boring">/// network on the bytes g1‖g2, where round i uses F and key byte cv[(4k+i-3) mod 10].
-</span><span class="boring">///
-</span><span class="boring">///   g3 = F(g2 ⊕ cv[4k])   ⊕ g1
-</span><span class="boring">///   g4 = F(g3 ⊕ cv[4k+1]) ⊕ g2
-</span><span class="boring">///   g5 = F(g4 ⊕ cv[4k+2]) ⊕ g3
-</span><span class="boring">///   g6 = F(g5 ⊕ cv[4k+3]) ⊕ g4        G^k(g1‖g2) = g5‖g6
+</span><span class="boring">/// The G-permutation G^k on 16-bit words: a four-round Feistel network on
+</span><span class="boring">/// bytes g1‖g2, where round i uses F and key byte cv[(4k+i-3) mod 10]
 </span><span class="boring">pub fn g(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
 </span><span class="boring">    let [g1, g2] = w.to_be_bytes();
 </span><span class="boring">    let key = |i: usize| cv[(4 * k + i) % 10];
@@ -259,8 +244,7 @@ the LEAF (<a href="recovery.html">Phase 2</a>).</li>
 </span><span class="boring">    u16::from_be_bytes([g5, g6])
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// The inverse permutation [G^k]^-1: run the Feistel rounds backwards,
-</span><span class="boring">/// g_{i-2} = F(g_{i-1} ⊕ cv[4k+i-3]) ⊕ g_i.
+</span><span class="boring">/// The inverse permutation: runs the Feistel rounds backwards
 </span><span class="boring">pub fn g_inv(k: usize, w: u16, cv: &amp;Cryptovariable) -&gt; u16 {
 </span><span class="boring">    let [g5, g6] = w.to_be_bytes();
 </span><span class="boring">    let key = |i: usize| cv[(4 * k + i) % 10];
@@ -271,42 +255,40 @@ the LEAF (<a href="recovery.html">Phase 2</a>).</li>
 </span><span class="boring">    u16::from_be_bytes([g1, g2])
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Rule A (spec §II.B.3), taking the state from step k to step k+1.
-</span><span class="boring">/// `counter` is counter^k, which equals k + 1 during encryption.
+</span><span class="boring">/// Rule A, taking the state from step k to step k+1
+</span><span class="boring">/// counter is counter^k = k + 1 during encryption
 </span><span class="boring">pub fn rule_a(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
 </span><span class="boring">    let [w1, w2, w3, w4] = w;
 </span><span class="boring">    let gw1 = g(k, w1, cv);
 </span><span class="boring">    [gw1 ^ w4 ^ counter, gw1, w2, w3]
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Rule B (spec §II.B.3), taking the state from step k to step k+1.
+</span><span class="boring">/// Rule B, taking the state from step k to step k+1.
 </span><span class="boring">pub fn rule_b(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
 </span><span class="boring">    let [w1, w2, w3, w4] = w;
 </span><span class="boring">    [w4, g(k, w1, cv), w1 ^ w2 ^ counter, w3]
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Rule A^-1, taking the state from step k back to step k-1.
-</span><span class="boring">/// `counter` is counter^(k-1), which equals k during decryption.
+</span><span class="boring">/// Rule A^-1, taking the state from step k to step k-1
 </span><span class="boring">pub fn rule_a_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
 </span><span class="boring">    let [w1, w2, w3, w4] = w;
 </span><span class="boring">    [g_inv(k - 1, w2, cv), w3, w4, w1 ^ w2 ^ counter]
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Rule B^-1, taking the state from step k back to step k-1.
+</span><span class="boring">/// Rule B^-1, taking the state from step k to step k-1
 </span><span class="boring">pub fn rule_b_inv(w: Words, k: usize, counter: u16, cv: &amp;Cryptovariable) -&gt; Words {
 </span><span class="boring">    let [w1, w2, w3, w4] = w;
 </span><span class="boring">    let w1_prev = g_inv(k - 1, w2, cv);
 </span><span class="boring">    [w1_prev, w1_prev ^ w3 ^ counter, w4, w1]
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Which stepping rule SKIPJACK applies at step k (0 ≤ k &lt; 32) during encryption:
-</span><span class="boring">/// 8 steps of A, 8 of B, 8 of A, 8 of B (spec §II.B.4).
+</span><span class="boring">/// Which stepping rule SKIPJACK applies at step k (0 ≤ k &lt; 32) during encryption
 </span><span class="boring">pub fn uses_rule_a(k: usize) -&gt; bool {
 </span><span class="boring">    (k / 8) % 2 == 0
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Encrypt one block given as words, calling `trace(k, state)` for every
-</span><span class="boring">/// intermediate state w^0 … w^32 (the table in spec Annex III.A).
+</span><span class="boring">/// Encrypt one block given as words, calling trace(k, state) for every
+</span><span class="boring">/// intermediate state
 </span><span class="boring">pub fn encrypt_words_traced(
 </span><span class="boring">    cv: &amp;Cryptovariable,
 </span><span class="boring">    mut w: Words,
@@ -314,7 +296,7 @@ the LEAF (<a href="recovery.html">Phase 2</a>).</li>
 </span><span class="boring">) -&gt; Words {
 </span><span class="boring">    trace(0, w);
 </span><span class="boring">    for k in 0..32 {
-</span><span class="boring">        let counter = (k + 1) as u16; // "Start the counter at 1 … increments by one after each step"
+</span><span class="boring">        let counter = (k + 1) as u16; // bc counter starts at 1
 </span><span class="boring">        w = if uses_rule_a(k) {
 </span><span class="boring">            rule_a(w, k, counter, cv)
 </span><span class="boring">        } else {
@@ -325,8 +307,7 @@ the LEAF (<a href="recovery.html">Phase 2</a>).</li>
 </span><span class="boring">    w
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Decrypt one block given as words: run steps 32 → 0 with the inverse rules,
-</span><span class="boring">/// starting the counter at 32 and decrementing it after every step.
+</span><span class="boring">/// Decrypt one block
 </span><span class="boring">pub fn decrypt_words(cv: &amp;Cryptovariable, mut w: Words) -&gt; Words {
 </span><span class="boring">    for k in (1..=32).rev() {
 </span><span class="boring">        let counter = k as u16;
@@ -401,22 +382,7 @@ the LEAF (<a href="recovery.html">Phase 2</a>).</li>
 </span><span class="boring">pub fn to_hex(bytes: &amp;[u8]) -&gt; String {
 </span><span class="boring">    bytes.iter().map(|b| format!("{:02x}", b)).collect()
 </span><span class="boring">}
-</span><span class="boring">// A software model of the Escrowed Encryption Standard (EES, FIPS 185) as
-</span><span class="boring">// described by Denning (1995) and Blaze (1994).
-</span><span class="boring">//
-</span><span class="boring">// IMPORTANT: the real LEAF encryption mode, checksum function, and unit-key
-</span><span class="boring">// encryption mode were classified and remain unpublished. Everything marked
-</span><span class="boring">// MODEL below is a stand-in that reproduces the externally observable
-</span><span class="boring">// behavior Blaze measured (§1.2 of his paper), not the actual NSA design:
-</span><span class="boring">//   * LEAF = E_KF( UID[32] ‖ E_KU(KS)[80] ‖ checksum[16] ), 128 bits total;
-</span><span class="boring">//   * the checksum depends on the cleartext session key, the IV, and the
-</span><span class="boring">//     other LEAF fields, and is exactly 16 bits;
-</span><span class="boring">//   * flipping any one bit of the 128-bit LEAF changes the whole decryption;
-</span><span class="boring">//   * a receiving chip only accepts an IV whose LEAF has a valid checksum,
-</span><span class="boring">//     and refuses to decrypt until it has accepted one.
-</span><span class="boring">//
-</span><span class="boring">// Like skipjack.rs, this file is `include!`d at the crate root and into
-</span><span class="boring">// single-file mdBook snippets, so it relies on skipjack.rs being in scope.
+</span><span class="boring">// A software model of the Escrowed Encryption Standard
 </span><span class="boring">
 </span><span class="boring">/// A tiny deterministic PRNG (SplitMix64) so the demos are reproducible and
 </span><span class="boring">/// run on the Rust Playground without external crates. NOT cryptographically secure.
@@ -514,15 +480,14 @@ pub fn program_chip(
     ClipperChip::new(uid, xor80(&amp;ku1, &amp;ku2), family_key)
 }
 <span class="boring">
-</span><span class="boring">/// The 128-bit Law Enforcement Access Field, as it travels on the wire.
 </span><span class="boring">pub type Leaf = [u8; 16];
 </span><span class="boring">
-</span><span class="boring">/// The LEAF's contents once the family-key encryption is removed.
+</span><span class="boring">/// The LEAF's contents once family-key encryption is removed
 </span><span class="boring">#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 </span><span class="boring">pub struct LeafContents {
-</span><span class="boring">    pub uid: u32,                     // 32-bit unit ID (chip serial number)
-</span><span class="boring">    pub encrypted_session_key: [u8; 10], // E_KU(KS), 80 bits
-</span><span class="boring">    pub checksum: u16,                // 16-bit LEAF checksum
+</span><span class="boring">    pub uid: u32,                     // unit ID 
+</span><span class="boring">    pub encrypted_session_key: [u8; 10], // E_KU(K_S), 80 bits
+</span><span class="boring">    pub checksum: u16,                // LEAF checksum
 </span><span class="boring">}
 </span><span class="boring">
 </span><span class="boring">impl LeafContents {
@@ -544,9 +509,7 @@ pub fn program_chip(
 </span><span class="boring">    }
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// MODEL: the 16-bit LEAF checksum. A CBC-MAC under the *cleartext* session key
-</span><span class="boring">/// over the IV, the UID, and the encrypted session key, truncated to 16 bits.
-</span><span class="boring">/// This matches Blaze's observations that it depends on KS, the IV, and the rest of the LEAF.
+</span><span class="boring">/// Model of the checksum
 </span><span class="boring">pub fn leaf_checksum(session_key: &amp;Cryptovariable, iv: u64, uid: u32, eks: &amp;[u8; 10]) -&gt; u16 {
 </span><span class="boring">    let sj = Skipjack::new(*session_key);
 </span><span class="boring">    let block1 = ((uid as u64) &lt;&lt; 32) | u32::from_be_bytes([eks[0], eks[1], eks[2], eks[3]]) as u64;
@@ -555,8 +518,7 @@ pub fn program_chip(
 </span><span class="boring">    (mac &gt;&gt; 48) as u16
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// MODEL: encrypt the 128-bit LEAF under the family key with a two-pass CBC
-</span><span class="boring">/// (forward, then backward) so that every input bit affects every output bit.
+</span><span class="boring">/// Model of encryption of the LEAF under the family key with a two-pass CBC
 </span><span class="boring">pub fn family_encrypt(kf: &amp;Cryptovariable, plain: [u8; 16]) -&gt; Leaf {
 </span><span class="boring">    let sj = Skipjack::new(*kf);
 </span><span class="boring">    let p0 = u64::from_be_bytes(plain[..8].try_into().unwrap());
@@ -571,7 +533,7 @@ pub fn program_chip(
 </span><span class="boring">    out
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Inverse of [`family_encrypt`]: what anyone holding KF (a wiretapper, or any chip) can do.
+</span><span class="boring">/// Inverse of family_encrypt: what anyone holding K_F can do
 </span><span class="boring">pub fn family_decrypt(kf: &amp;Cryptovariable, leaf: &amp;Leaf) -&gt; LeafContents {
 </span><span class="boring">    let sj = Skipjack::new(*kf);
 </span><span class="boring">    let d0 = u64::from_be_bytes(leaf[..8].try_into().unwrap());
@@ -589,14 +551,13 @@ pub fn program_chip(
 </span><span class="boring">#[derive(Debug, PartialEq, Eq)]
 </span><span class="boring">pub enum EesError {
 </span><span class="boring">    NoSessionKey,
-</span><span class="boring">    /// The LEAF failed its checksum: the chip refuses the IV.
+</span><span class="boring">    /// The LEAF failed its checksum
 </span><span class="boring">    LeafRejected,
-</span><span class="boring">    /// Decryption was attempted before a valid IV/LEAF pair was loaded.
+</span><span class="boring">    /// Decryption was attempted before a valid IV/LEAF pair was loaded
 </span><span class="boring">    NoValidLeaf,
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// A Clipper/Capstone-style EES device. Its unit key and the family key never
-</span><span class="boring">/// leave the (simulated) tamper-resistant boundary: there are no getters.
+</span><span class="boring">/// an EES device simulation
 </span><span class="boring">pub struct ClipperChip {
 </span><span class="boring">    uid: u32,
 </span><span class="boring">    unit_key: Cryptovariable,
@@ -604,10 +565,10 @@ pub fn program_chip(
 </span><span class="boring">    session_key: Option&lt;Cryptovariable&gt;,
 </span><span class="boring">    encrypt_iv: Option&lt;u64&gt;,
 </span><span class="boring">    decrypt_iv: Option&lt;u64&gt;,
-</span><span class="boring">    /// Checksum width in bits: 16 in the real EES. Configurable so we can
-</span><span class="boring">    /// experiment with Blaze's proposed countermeasure (a longer checksum).
+</span><span class="boring">    /// Checksum width in bits: 16 in the real EES, but configurable so we can
+</span><span class="boring">    /// experiment with a longer checksum as a proposed countermeasure
 </span><span class="boring">    pub checksum_bits: u32,
-</span><span class="boring">    /// How many LEAFs this chip has been asked to validate (for the attack demos).
+</span><span class="boring">    /// How many LEAFs this chip has been asked to validate (only for attack demos)
 </span><span class="boring">    pub leaf_checks: u64,
 </span><span class="boring">}
 </span><span class="boring">
@@ -629,7 +590,7 @@ pub fn program_chip(
 </span><span class="boring">        self.uid
 </span><span class="boring">    }
 </span><span class="boring">
-</span><span class="boring">    /// Load the 80-bit session key KS (negotiated off-chip for Clipper; via KEA for Capstone).
+</span><span class="boring">    /// load the 80-bit session key
 </span><span class="boring">    pub fn load_session_key(&amp;mut self, ks: Cryptovariable) {
 </span><span class="boring">        self.session_key = Some(ks);
 </span><span class="boring">        self.encrypt_iv = None;
@@ -640,8 +601,8 @@ pub fn program_chip(
 </span><span class="boring">        if self.checksum_bits &gt;= 16 { 0xffff } else { !(0xffffu16 &gt;&gt; self.checksum_bits) }
 </span><span class="boring">    }
 </span><span class="boring">
-</span><span class="boring">    /// "Generate IV": choose a fresh IV and build the matching LEAF. Returns the
-</span><span class="boring">    /// 192-bit field IV[64] ‖ LEAF[128] that the application must send to the peer.
+</span><span class="boring">    /// choose a new IV and build the matching LEAF. Returns the 192-bit field
+</span><span class="boring">    /// IV[64] ‖ LEAF[128] that the application must send to the peer
 </span><span class="boring">    pub fn generate_iv(&amp;mut self, rng: &amp;mut Rng) -&gt; Result&lt;(u64, Leaf), EesError&gt; {
 </span><span class="boring">        let ks = self.session_key.ok_or(EesError::NoSessionKey)?;
 </span><span class="boring">        let iv = rng.next_u64();
@@ -655,9 +616,7 @@ pub fn program_chip(
 </span><span class="boring">        Ok((iv, family_encrypt(&amp;self.family_key, contents.to_bytes())))
 </span><span class="boring">    }
 </span><span class="boring">
-</span><span class="boring">    /// "Load IV": accept the peer's IV only if its LEAF carries a valid checksum.
-</span><span class="boring">    /// The chip cannot check UID or E_KU(KS): it knows neither the sender's
-</span><span class="boring">    /// UID nor its unit key. The checksum is the *only* thing it can verify.
+</span><span class="boring">    /// accept the peer's IV only if its LEAF carries a valid checksum
 </span><span class="boring">    pub fn load_iv(&amp;mut self, iv: u64, leaf: &amp;Leaf) -&gt; Result&lt;(), EesError&gt; {
 </span><span class="boring">        let ks = self.session_key.ok_or(EesError::NoSessionKey)?;
 </span><span class="boring">        self.leaf_checks += 1;
@@ -671,7 +630,7 @@ pub fn program_chip(
 </span><span class="boring">        }
 </span><span class="boring">    }
 </span><span class="boring">
-</span><span class="boring">    /// CBC-mode encryption with the IV from `generate_iv` (input is padded with zero bytes).
+</span><span class="boring">    /// CBC-mode encryption with the IV from generate_iv()
 </span><span class="boring">    pub fn encrypt(&amp;self, plaintext: &amp;[u8]) -&gt; Result&lt;Vec&lt;u8&gt;, EesError&gt; {
 </span><span class="boring">        let ks = self.session_key.ok_or(EesError::NoSessionKey)?;
 </span><span class="boring">        let mut prev = self.encrypt_iv.ok_or(EesError::NoValidLeaf)?;
@@ -686,7 +645,7 @@ pub fn program_chip(
 </span><span class="boring">        Ok(out)
 </span><span class="boring">    }
 </span><span class="boring">
-</span><span class="boring">    /// CBC-mode decryption. Refuses to run until a valid IV/LEAF has been loaded.
+</span><span class="boring">    /// CBC-mode decryption
 </span><span class="boring">    pub fn decrypt(&amp;self, ciphertext: &amp;[u8]) -&gt; Result&lt;Vec&lt;u8&gt;, EesError&gt; {
 </span><span class="boring">        let ks = self.session_key.ok_or(EesError::NoSessionKey)?;
 </span><span class="boring">        let iv = self.decrypt_iv.ok_or(EesError::NoValidLeaf)?;
@@ -694,8 +653,7 @@ pub fn program_chip(
 </span><span class="boring">    }
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Plain CBC decryption with a known key. The chip uses this internally, and
-</span><span class="boring">/// so can a wiretapper once it has recovered KS from a LEAF.
+</span><span class="boring">/// Plain CBC decryption with a known key
 </span><span class="boring">pub fn cbc_decrypt(ks: &amp;Cryptovariable, iv: u64, ciphertext: &amp;[u8]) -&gt; Vec&lt;u8&gt; {
 </span><span class="boring">    let sj = Skipjack::new(*ks);
 </span><span class="boring">    let mut prev = iv;
@@ -708,17 +666,16 @@ pub fn program_chip(
 </span><span class="boring">    out
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Phase 2 (recovery): a law-enforcement wiretap that has intercepted
-</span><span class="boring">/// IV ‖ LEAF and the ciphertext, and holds the family key KF.
+</span><span class="boring">/// a law enforcement wiretaper that has intercepted IV ‖ LEAF and the ciphertext
 </span><span class="boring">pub struct Wiretap {
 </span><span class="boring">    pub family_key: Cryptovariable,
 </span><span class="boring">}
 </span><span class="boring">
 </span><span class="boring">#[derive(Debug)]
 </span><span class="boring">pub enum WiretapOutcome {
-</span><span class="boring">    /// The agents released both halves and the traffic decrypted.
+</span><span class="boring">    /// The agents released both halves and the traffic can be decrypted
 </span><span class="boring">    Recovered { uid: u32, session_key: Cryptovariable, plaintext: Vec&lt;u8&gt; },
-</span><span class="boring">    /// The UID in the LEAF is not in the escrow database.
+</span><span class="boring">    /// The UID in the LEAF is not in the escrow database
 </span><span class="boring">    UnknownUnit { uid: u32 },
 </span><span class="boring">}
 </span><span class="boring">
@@ -731,21 +688,21 @@ pub fn program_chip(
 </span><span class="boring">        agent1: &amp;EscrowAgent,
 </span><span class="boring">        agent2: &amp;EscrowAgent,
 </span><span class="boring">    ) -&gt; WiretapOutcome {
-</span><span class="boring">        // 1. Strip the outer family-key encryption.
+</span><span class="boring">        // Strip the outer family-key encryption
 </span><span class="boring">        let c = family_decrypt(&amp;self.family_key, leaf);
-</span><span class="boring">        // 2. Ask both escrow agents for their halves of the unit key for this UID.
+</span><span class="boring">        // Ask both escrow agents for their halves of the unit key for this UID
 </span><span class="boring">        let (Some(ku1), Some(ku2)) = (agent1.release(c.uid), agent2.release(c.uid)) else {
 </span><span class="boring">            return WiretapOutcome::UnknownUnit { uid: c.uid };
 </span><span class="boring">        };
-</span><span class="boring">        // 3. KU = KU1 ⊕ KU2, then KS = D_KU(E_KU(KS)).
+</span><span class="boring">        // get back the shared key with XOR
 </span><span class="boring">        let ku = xor80(&amp;ku1, &amp;ku2);
 </span><span class="boring">        let ks = wrap80(&amp;ku, c.uid as u64, &amp;c.encrypted_session_key);
-</span><span class="boring">        // 4. Decrypt the traffic.
+</span><span class="boring">        // decrypt the traffic
 </span><span class="boring">        WiretapOutcome::Recovered { uid: c.uid, session_key: ks, plaintext: cbc_decrypt(&amp;ks, iv, ciphertext) }
 </span><span class="boring">    }
 </span><span class="boring">}
 </span><span class="boring">
-</span><span class="boring">/// Render decrypted bytes for display, trimming the zero padding.
+</span><span class="boring">/// Render decrypted bytes for display and trim padding
 </span><span class="boring">pub fn show(bytes: &amp;[u8]) -&gt; String {
 </span><span class="boring">    let trimmed: &amp;[u8] = match bytes.iter().rposition(|&amp;b| b != 0) {
 </span><span class="boring">        Some(end) =&gt; &amp;bytes[..=end],

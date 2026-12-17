@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-33520508.js";
+            window.path_to_searchindex_js = "../searchindex-827d1e84.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-52778724.js"></script>
+        <script src="../toc-65d1ee82.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,6 @@
 <p>SKIPJACK was designed for use with Clipper chips and only declassified after their failure. Outside reviewers had to take its strength on faith, apart from a panel of five civilian cryptographers who were briefed on it in 1993.</p>
 <p>The section numbers present here refer to the declassified version published by the NSA in 1998.</p>
 <p>The specification describes two algorithms: SKIPJACK, a block cipher, and KEA, a Diffie–Hellman key exchange variant. Clipper implemented only SKIPJACK, as session keys were negotiated off-chip.</p>
-<h2 id="parameters"><a class="header" href="#parameters">Parameters</a></h2>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr><th>Parameter</th><th>Value</th></tr>
-</thead>
-<tbody>
-<tr><td>Block size</td><td>64 bits (four 16-bit words)</td></tr>
-<tr><td>Key size</td><td>80 bits (“cryptovariable,” 10 bytes)</td></tr>
-<tr><td>Structure</td><td>unbalanced Feistel network, 32 steps</td></tr>
-<tr><td>Nonlinear component</td><td>8-bit S-box (the F-table) inside a 4-round Feistel permutation G on 16 bits</td></tr>
-<tr><td>Key schedule</td><td>none: key bytes are used cyclically, mod 10</td></tr>
-</tbody>
-</table>
-</div>
 <h2 id="modes-of-operation-iia"><a class="header" href="#modes-of-operation-iia">Modes of operation (§II.A)</a></h2>
 <p>The SKIPJACK modes are a subset of FIPS 81, the DES modes of operation:</p>
 <div class="table-wrapper">
@@ -201,10 +186,10 @@
 <tr><th>Mode</th><th>Feedback width</th></tr>
 </thead>
 <tbody>
-<tr><td>Output Feed-Back (OFB)</td><td>64 bit</td></tr>
-<tr><td>Cipher Feed-Back (CFB)</td><td>64, 32, 16, or 8 bit</td></tr>
-<tr><td>Codebook (ECB)</td><td>64 bit</td></tr>
-<tr><td>Cipher-Block Chaining (CBC)</td><td>64 bit</td></tr>
+<tr><td>Output Feedback (OFB)</td><td>64 bit</td></tr>
+<tr><td>Cipher Feedback (CFB)</td><td>64, 32, 16, or 8 bit</td></tr>
+<tr><td>Electronic Codebook (ECB)</td><td>64 bit</td></tr>
+<tr><td>Cipher Block Chaining (CBC)</td><td>64 bit</td></tr>
 </tbody>
 </table>
 </div>
